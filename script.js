@@ -1,5 +1,5 @@
 // Change this if your FastAPI server runs somewhere else
-const API_URL = "http://127.0.0.1:8000/predict";
+const API_URL = "https://nyc-airbnb-room-type-predictor-nl2t.onrender.com";
 
 const $ = (id) => document.getElementById(id);
 
