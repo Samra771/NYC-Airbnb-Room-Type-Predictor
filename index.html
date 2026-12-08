@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room type predictor · New York listings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+
+<header class="hero">
+  <h1>What kind of room is this listing?</h1>
+  <p>Describe a New York Airbnb listing and the model predicts whether guests get the whole place, a private room, or a shared room.</p>
+</header>
+
+<main class="layout">
+  <form id="form" class="form" novalidate>
+
+    <div class="presets" role="group" aria-label="Example listings">
+      <span>Try an example</span>
+      <button type="button" class="chip" data-preset="midtown">Midtown apartment</button>
+      <button type="button" class="chip" data-preset="bedstuy">Bed-Stuy room</button>
+      <button type="button" class="chip" data-preset="harlem">Harlem budget bed</button>
+    </div>
+
+    <section class="panel" style="--i:0">
+      <h2>Where is it?</h2>
+      <div class="chips" id="boroughs" role="radiogroup" aria-label="Borough"></div>
+      <div class="loc-grid">
+        <div>
+          <label for="neighbourhood">Neighbourhood</label>
+          <select id="neighbourhood"></select>
+          <div class="two">
+            <div><label for="lat">Latitude</label><input type="number" id="lat" step="0.0001" min="-90" max="90" value="40.7549"></div>
+            <div><label for="lng">Longitude</label><input type="number" id="lng" step="0.0001" min="-180" max="180" value="-73.9840"></div>
+          </div>
+          <p class="hint">Click the map to move the pin.</p>
+        </div>
+        <div class="map" id="map" aria-label="Map of New York City, click to place the listing">
+          <i class="pin" id="pin"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" style="--i:1">
+      <h2>Price and stay</h2>
+      <div class="pair">
+        <label for="price">Price per night</label>
+        <div class="row"><input type="range" id="price_r" min="10" max="1000" step="5"><span class="num"><b>$</b><input type="number" id="price" min="1" step="1" value="220"></span></div>
+      </div>
+      <div class="pair">
+        <label for="nights">Minimum nights</label>
+        <div class="row"><input type="range" id="nights_r" min="1" max="90" step="1"><span class="num"><input type="number" id="nights" min="1" max="365" step="1" value="3"></span></div>
+      </div>
+    </section>
+
+    <section class="panel" style="--i:2">
+      <h2>Reviews and host</h2>
+      <div class="pair">
+        <label for="reviews">Total reviews</label>
+        <div class="row"><input type="range" id="reviews_r" min="0" max="500" step="1"><span class="num"><input type="number" id="reviews" min="0" step="1" value="40"></span></div>
+      </div>
+      <div class="pair">
+        <label for="rpm">Reviews per month</label>
+        <div class="row"><input type="range" id="rpm_r" min="0" max="15" step="0.05"><span class="num"><input type="number" id="rpm" min="0" step="0.01" value="1.2"></span></div>
+      </div>
+      <div class="pair">
+        <label for="hosts">Listings by this host</label>
+        <div class="row"><input type="range" id="hosts_r" min="1" max="100" step="1"><span class="num"><input type="number" id="hosts" min="0" step="1" value="2"></span></div>
+      </div>
+      <div class="pair">
+        <label for="avail">Days available this year</label>
+        <div class="row"><input type="range" id="avail_r" min="0" max="365" step="1"><span class="num"><input type="number" id="avail" min="0" max="365" step="1" value="180"></span></div>
+        <div class="weeks" id="weeks" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <button type="submit" class="go" id="go"><span class="go-label">Predict room type</span><span class="spinner"></span></button>
+  </form>
+
+  <aside class="result" id="result" aria-live="polite">
+    <div class="ring-wrap">
+      <svg viewBox="0 0 128 128" class="ring" aria-hidden="true">
+        <circle class="track" cx="64" cy="64" r="54"/>
+        <circle class="arc" id="arc" cx="64" cy="64" r="54"/>
+      </svg>
+      <div class="ring-center" id="ringCenter"><span class="icon" id="icon"></span><strong id="pct">–</strong></div>
+    </div>
+    <h3 id="label">Waiting for a listing</h3>
+    <p class="verdict" id="verdict">Fill in the details and press Predict room type.</p>
+    <div class="bars" id="bars"></div>
+    <p class="error" id="error" role="alert"></p>
+  </aside>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
